@@ -3,13 +3,11 @@ import { ColumnChart, KpiTile, LegendSwatch, Meter, RankedBars, RollingNumber, S
 import { SESSION_OPTIONS } from './api';
 import { formatNumber, formatPercent, longMonth, niceTicks, shortMonth } from './format';
 import { useFlipList } from './motion';
+import { TOPIC_COLOR_CYCLE } from './palette';
 
 const PART_DARK = { color: 'var(--dark)', textColor: '#ffffff' };
 const PART_LIGHT = { color: 'var(--bar)', textColor: 'var(--ink)' };
 const ATTENDEE_PREVIEW = 8;
-
-// Four earthy tones repeated down the list, in an order where neighbours always stay easy to tell apart.
-const TOPIC_COLOR_CYCLE = ['#e0672c', '#2a64a4', '#6f7e33', '#d9ab48'];
 
 function countOf(list, name) {
     return list.find((item) => item.name === name)?.count || 0;

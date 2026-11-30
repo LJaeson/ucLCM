@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { SESSION_OPTIONS, fetchAdminJson, isAbortError } from './api';
 import Backdrop from './Backdrop';
 import { Collapse } from './charts';
+import ExportView from './ExportView';
 import FeedbackView from './FeedbackView';
 import IntroSequence from './IntroSequence';
 import OverviewView from './OverviewView';
@@ -151,6 +152,7 @@ export default function NewDashboard() {
     const [onlyWithComments, setOnlyWithComments] = useState(false);
     const [manualTick, setManualTick] = useState(0);
     const [autoTick, setAutoTick] = useState(0);
+    const [exportOpen, setExportOpen] = useState(false);
 
     // the API takes one or more months as a comma separated list
     const months = selectedMonths.join(',');
@@ -217,7 +219,7 @@ export default function NewDashboard() {
     }, []);
 
     return (
-        <div ref={rootRef} className={showIntro ? 'dash z-[60]' : 'dash'}>
+        <div ref={rootRef} className={showIntro ? 'dash z-[60]' : 'dash'} inert={exportOpen && Boolean(data)}>
             <link rel="stylesheet" href={FONT_URL} precedence="default" />
             <Backdrop />
 
@@ -298,6 +300,25 @@ export default function NewDashboard() {
                                 {analytics.isLoading && data ? 'Updating' : `Updated ${formatClock(updatedAt)}`}
                             </span>
                             <span className="sr-only">, refresh now</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => setExportOpen(true)}
+                            disabled={!data}
+                            className="dash-btn flex items-center gap-1.5 px-3 py-1.5 text-sm"
+                            title="Open a screenshot-ready view of the overview"
+                        >
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                                <path
+                                    d="M1.5 4.5v-3h3M9.5 1.5h3v3M12.5 9.5v3h-3M4.5 12.5h-3v-3"
+                                    stroke="currentColor"
+                                    strokeWidth="1.4"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                            Export
                         </button>
                     </div>
                 </div>
@@ -384,6 +405,18 @@ export default function NewDashboard() {
                 </p>
                 <p className="dash-label">Auto-refresh 60s</p>
             </footer>
+            {exportOpen && data && (
+                <ExportView
+                    analytics={data}
+                    periodLabel={selectedMonths.length > 0 ? describeMonths(selectedMonths) : 'All time'}
+                    sessionLabel={sessionOption ? sessionOption.name : 'All sessions'}
+                    program={program}
+                    helpTopic={helpTopic}
+                    selectedMonths={selectedMonths}
+                    currentMonth={currentMonth}
+                    onClose={() => setExportOpen(false)}
+                />
+            )}
             {showIntro && (
                 <IntroSequence
                     ready={firstLoadDone}
