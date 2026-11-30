@@ -554,3 +554,65 @@
         animation: none;
     }
 }
+
+/* ---- export view (ExportView.jsx): a still, flat copy of the overview for screenshots ---- */
+
+.dash-export {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.dash-export:focus {
+    outline: none;
+}
+
+/* centres the fixed-size canvas; it is scaled down or up to fit the window */
+.dash-export-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dash-export-canvas {
+    flex: none;
+    width: 1440px;
+    height: 810px;
+    transform-origin: center;
+}
+
+/* solid surfaces instead of frosted glass, so the capture is crisp and identical every time */
+.dash-export-tile {
+    background: #f7f6f3;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+
+.dash-export-controls {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 6px 6px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 24px -10px rgba(29, 28, 26, 0.35);
+    transition: opacity 280ms ease;
+}
+
+/* fades away once the pointer rests, so it stays out of the screenshot */
+.dash-export-controls.is-idle:not(:hover):not(:has(:focus-visible)) {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dash-export-controls {
+        transition: none;
+    }
+}
